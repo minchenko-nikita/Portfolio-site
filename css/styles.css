@@ -1,0 +1,649 @@
+/* ===== БАЗА ===== */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+/* учитываем фикс-хедер для любых переходов по якорям, даже межстраничных */
+html {
+	scroll-behavior: smooth;
+	/* плавность по умолчанию */
+	scroll-padding-top: var(--header-h);
+	/* отступ для якорей */
+}
+
+/* на случай scrollIntoView / якорей на заголовках */
+#about,
+#pricing,
+#contact {
+	scroll-margin-top: var(--header-h);
+}
+
+html,
+body {
+	height: 100%;
+}
+
+:root {
+	--header-h: 72px;
+}
+
+/* будет обновляться JS-ом */
+
+/* Страница — flex-колонка для липкого футера */
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+
+	font-family: 'Merriweather', serif;
+	font-style: italic;
+	background: #fff;
+	color: #333;
+	line-height: 1.6;
+}
+
+main {
+	flex: 1 0 auto;
+	padding-top: var(--header-h);
+	/* отступ под фиксированный хедер */
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* ===== КОНТЕЙНЕР ===== */
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+/* ===== ХЕДЕР ===== */
+.header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 1000;
+	background: #fff;
+	border-bottom: 1px solid #eee;
+}
+
+.header__inner {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 15px 0;
+}
+
+.logo {
+	font-size: 20px;
+	font-weight: bold;
+	text-transform: uppercase;
+	color: #000;
+}
+
+.nav__list {
+	list-style: none;
+	display: flex;
+	gap: 20px;
+}
+
+.nav__list a {
+	color: #333;
+	transition: color .3s;
+}
+
+.nav__list a:hover,
+.nav__list a[aria-current="page"] {
+	color: #999;
+}
+
+/* ===== HERO (главная) ===== */
+.hero {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 80vh;
+	/* фиксируем нормальную высоту */
+	width: 100%;
+	text-align: center;
+	position: relative;
+	color: #fff;
+	background: url("../image/1.jpg") center/cover no-repeat;
+}
+
+.hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.hero__inner {
+	position: relative;
+	z-index: 1;
+}
+
+.hero__title {
+	font-size: 48px;
+	margin-bottom: 20px;
+}
+
+.hero__subtitle {
+	font-size: 20px;
+	margin-bottom: 30px;
+	color: #ddd;
+}
+
+/* ===== КНОПКИ ===== */
+.button {
+	display: inline-block;
+	padding: 12px 24px;
+	background: #000;
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background .3s ease, transform .15s ease;
+}
+
+.button:hover {
+	background: #333;
+}
+
+.button:active {
+	transform: translateY(1px);
+}
+
+/* ===== СЕКЦИИ ===== */
+.section {
+	padding: 60px 0;
+}
+
+.section__title {
+	font-size: 32px;
+	margin-bottom: 20px;
+	text-align: center;
+}
+
+.section__text {
+	font-style: normal;
+	text-align: center;
+	max-width: 700px;
+	margin: 0 auto;
+}
+
+/* ===== ОБО МНЕ ===== */
+.about {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 40px;
+}
+
+.about__image {
+	flex: 1 1 300px;
+	text-align: center;
+}
+
+.about__image img {
+	max-width: 280px;
+	border-radius: 50%;
+	border: 6px solid #f5f5f5;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.about__content {
+	flex: 2 1 400px;
+}
+
+.about__quote {
+	font-style: italic;
+	margin: 20px 0;
+	color: #555;
+	text-align: center;
+}
+
+.about__facts {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 20px;
+	margin: 20px 0;
+	padding: 0;
+}
+
+.about__facts li {
+	background: #fafafa;
+	padding: 15px 20px;
+	border-radius: 8px;
+	font-size: 16px;
+	text-align: center;
+	flex: 1 1 120px;
+	transition: transform .3s, box-shadow .3s;
+}
+
+.about__facts li:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== ЦЕНЫ ===== */
+.pricing {
+	display: flex;
+	gap: 20px;
+	justify-content: center;
+	margin-top: 20px;
+	flex-wrap: wrap;
+}
+
+.card {
+	border: 1px solid #eee;
+	padding: 20px;
+	border-radius: 8px;
+	text-align: center;
+	flex: 1 1 240px;
+	min-width: 220px;
+}
+
+.card h3 {
+	margin-bottom: 10px;
+}
+
+/* ===== КОНТАКТЫ ===== */
+.contacts {
+	text-align: center;
+	font-size: 18px;
+	line-height: 1.8;
+	color: #444;
+}
+
+.contacts a {
+	color: #000;
+	transition: color 0.3s;
+}
+
+.contacts a:hover {
+	color: #666;
+}
+
+.contacts__socials {
+	margin-top: 15px;
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+}
+
+.contacts__socials a {
+	font-weight: bold;
+	font-size: 16px;
+}
+
+/* ===== ПОРТФОЛИО: альбомы ===== */
+.albums-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	justify-content: center;
+}
+
+.album {
+	flex: 1 1 300px;
+	max-width: 320px;
+	text-align: center;
+}
+
+.album__title {
+	font-size: 20px;
+	margin-bottom: 10px;
+	font-weight: bold;
+}
+
+.album__cover {
+	display: block;
+	width: 100%;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	background: transparent;
+}
+
+.album__cover img {
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	transition: transform .3s ease;
+}
+
+.album__cover:hover img {
+	transform: scale(1.03);
+}
+
+/* ===== КНОПКА "НАВЕРХ" ===== */
+.to-top {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: none;
+	background: #000;
+	color: #fff;
+	font-size: 20px;
+	cursor: pointer;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .3s, visibility .3s, background .3s;
+	z-index: 1000;
+}
+
+.to-top:hover {
+	background: #333;
+}
+
+.to-top.show {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* ===== LIGHTBOX (оверлей) ===== */
+.lightbox {
+	display: none !important;
+	position: fixed !important;
+	inset: 0 !important;
+	z-index: 2000 !important;
+	background: rgba(0, 0, 0, 0.9) !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-direction: column !important;
+	padding: 20px 0 !important;
+}
+
+.lightbox.show {
+	display: flex !important;
+}
+
+.lightbox__img {
+	max-width: 90%;
+	max-height: 70vh;
+	border-radius: 8px;
+	transition: transform .35s ease, opacity .35s ease;
+}
+
+.lightbox__nav {
+	position: fixed;
+	top: 50%;
+	left: 0;
+	right: 0;
+	display: flex;
+	justify-content: space-between;
+	padding: 0 40px;
+	pointer-events: none;
+}
+
+.lightbox__prev,
+.lightbox__next {
+	pointer-events: auto;
+	font-size: 50px;
+	color: #fff;
+	cursor: pointer;
+	user-select: none;
+}
+
+.lightbox__close {
+	position: fixed;
+	top: 20px;
+	right: 30px;
+	color: #fff;
+	font-size: 40px;
+	cursor: pointer;
+}
+
+/* Миниатюры (3 видимых) */
+.lightbox__thumbs-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.lightbox__thumbs {
+	position: relative;
+	width: 236px;
+	overflow: hidden;
+	display: flex;
+	gap: 10px;
+	-webkit-overflow-scrolling: touch;
+}
+
+.lightbox__thumbs::-webkit-scrollbar {
+	display: none;
+}
+
+.lightbox__thumbs {
+	scrollbar-width: none;
+}
+
+.lb-thumb {
+	flex: 0 0 auto;
+	width: 72px;
+	height: 72px;
+	border: 2px solid transparent;
+	border-radius: 6px;
+	overflow: hidden;
+	cursor: pointer;
+	opacity: .8;
+	transition: opacity .2s, transform .2s, border-color .2s;
+}
+
+.lb-thumb:hover {
+	opacity: 1;
+	transform: translateY(-2px);
+}
+
+.lb-thumb.is-active {
+	border-color: #fff;
+	opacity: 1;
+}
+
+.lb-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.thumbs-nav {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+}
+
+.thumbs-nav:disabled {
+	opacity: .35;
+	cursor: default;
+}
+
+/* Анимация фото */
+.lb-out-left {
+	transform: translateX(-40px) scale(.98);
+	opacity: 0;
+}
+
+.lb-out-right {
+	transform: translateX(40px) scale(.98);
+	opacity: 0;
+}
+
+.lb-in-left-start {
+	transform: translateX(-40px) scale(.98);
+	opacity: 0;
+}
+
+.lb-in-right-start {
+	transform: translateX(40px) scale(.98);
+	opacity: 0;
+}
+
+/* ===== ФУТЕР ===== */
+.footer {
+	background: #f9f9f9;
+	text-align: center;
+	padding: 20px;
+	font-size: 14px;
+	color: #777;
+	margin-top: auto;
+}
+
+/* ===== АНИМАЦИЯ ===== */
+.reveal {
+	opacity: 0;
+	transform: translateY(40px);
+	transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+	opacity: 1;
+	transform: none;
+}
+
+/* ===== БУРГЕР ===== */
+.burger {
+	display: none;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 28px;
+	height: 20px;
+	background: none;
+	border: none;
+	cursor: pointer;
+	z-index: 1101;
+	/* выше навигации */
+}
+
+.burger span {
+	display: block;
+	height: 3px;
+	width: 100%;
+	background: #000;
+	border-radius: 2px;
+	transition: all 0.3s ease;
+}
+
+.burger.active span:nth-child(1) {
+	transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger.active span:nth-child(2) {
+	opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+	transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 1100px) {
+	.header__inner {
+		padding: 15px;
+	}
+}
+
+@media (max-width: 980px) {
+	.hero__title {
+		font-size: 42px;
+	}
+}
+
+@media (max-width: 768px) {
+	.about {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.about__content {
+		flex: 1 1 100%;
+	}
+
+	.albums-row {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.album {
+		max-width: 100%;
+	}
+
+	.album__cover img {
+		height: auto;
+	}
+
+	.burger {
+		display: flex;
+	}
+
+	/* скрываем меню по умолчанию */
+	.nav {
+		position: fixed;
+		top: var(--header-h);
+		right: 0;
+		width: 220px;
+		background: #fff;
+		box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+		transform: translateX(100%);
+		transition: transform 0.3s ease;
+		z-index: 1100;
+	}
+
+	.nav.open {
+		transform: translateX(0);
+	}
+
+	.nav__list {
+		flex-direction: column;
+		gap: 20px;
+		padding: 20px;
+	}
+
+	/* прячем навигацию на мобильном, показываем только лого и бургер */
+	.header__inner {
+		justify-content: space-between;
+	}
+	.lightbox__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+	.hero__title {
+		font-size: 34px;
+	}
+
+	.hero__subtitle {
+		font-size: 18px;
+	}
+
+	.section {
+		padding: 48px 0;
+	}
+}

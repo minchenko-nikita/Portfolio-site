@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+	<title>Фотограф | Портфолио</title>
+	<meta name="description" content="Портфолио: портреты, студия, свадьбы.">
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+	<!-- Header -->
+	<header class="header">
+		<div class="container header__inner">
+			<a href="index.html" class="logo">Фотограф</a>
+			<button class="burger" aria-label="Меню">
+				<span></span><span></span><span></span>
+			</button>
+			<nav class="nav" aria-label="Основная навигация">
+				<ul class="nav__list">
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="index.html#about">Обо мне</a></li>
+					<li><a href="portfolio.html">Портфолио</a></li>
+					<li><a href="index.html#pricing">Стоимость</a></li>
+					<li><a href="index.html#contact">Контакты</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Main content (нужно для “липкого” футера) -->
+	<main>
+		<!-- Albums row: на странице только обложки -->
+		<section class="section reveal">
+			<div class="container">
+				<h2 class="section__title">Портфолио</h2>
+
+				<div class="albums-row">
+					<!-- Альбом: Портреты -->
+					<article class="album" data-group="portraits">
+						<h3 class="album__title">Портреты</h3>
+						<button class="album__cover" type="button">
+							<img src="image/portrait/1.jpg" alt="Портреты — открыть альбом">
+						</button>
+					</article>
+
+					<!-- Альбом: Студия -->
+					<article class="album" data-group="studio">
+						<h3 class="album__title">Студия</h3>
+						<button class="album__cover" type="button">
+							<img src="image/studio/2.jpg" alt="Студийная съёмка — открыть альбом">
+						</button>
+					</article>
+
+					<!-- Альбом: Свадьбы -->
+					<article class="album" data-group="wedding">
+						<h3 class="album__title">Свадьбы</h3>
+						<button class="album__cover" type="button">
+							<img src="image/wedding/2.jpg" alt="Свадебная съёмка — открыть альбом">
+						</button>
+					</article>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- LIGHTBOX (оверлей поверх, не влияет на раскладку) -->
+	<div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+		<span class="lightbox__close" aria-label="Закрыть">&times;</span>
+		<img class="lightbox__img" src="" alt="">
+		<div class="lightbox__nav">
+			<span class="lightbox__prev" aria-label="Предыдущее">&#10094;</span>
+			<span class="lightbox__next" aria-label="Следующее">&#10095;</span>
+		</div>
+
+		<!-- Лента миниатюр с кнопками (видно 3) -->
+		<div class="lightbox__thumbs-wrap">
+			<button class="thumbs-nav thumbs-prev" aria-label="Прокрутить миниатюры влево">‹</button>
+			<div class="lightbox__thumbs" aria-label="Миниатюры альбома"></div>
+			<button class="thumbs-nav thumbs-next" aria-label="Прокрутить миниатюры вправо">›</button>
+		</div>
+	</div>
+
+	<!-- Footer (всегда внизу) -->
+	<footer class="footer">
+		<div class="container">
+			<p>© 2025 Фотограф. Все права защищены.</p>
+		</div>
+	</footer>
+
+	<button class="to-top" aria-label="Наверх">↑</button>
+	<script src="./js/main.js" defer></script>
+</body>
+
+</html>
